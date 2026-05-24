@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Financeira | Juros, Financiamento, Investimentos e Amortização</title>
+  <meta name="description" content="Calculadora financeira online gratuita. Calcule juros compostos, financiamentos (SAC e Price), rendimentos de investimentos e amortização de dívidas.">
+  <meta property="og:title" content="Calculadora Financeira Web">
+  <meta property="og:description" content="Ferramenta completa para cálculos financeiros: juros compostos, financiamento, investimentos e amortização.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">₿</div>
+          <span class="logo-text">FinCalc</span>
+        </div>
+        <nav class="module-nav" id="moduleNav">
+          <button class="nav-btn active" data-module="compound-interest" id="nav-compound">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">Juros Compostos</span>
+            <span class="nav-label-short">Juros</span>
+          </button>
+          <button class="nav-btn" data-module="financing" id="nav-financing">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Financiamento</span>
+            <span class="nav-label-short">Financ.</span>
+          </button>
+          <button class="nav-btn" data-module="investments" id="nav-investments">
+            <span class="nav-icon">💰</span>
+            <span class="nav-label">Investimentos</span>
+            <span class="nav-label-short">Invest.</span>
+          </button>
+          <button class="nav-btn" data-module="amortization" id="nav-amortization">
+            <span class="nav-icon">📉</span>
+            <span class="nav-label">Amortização</span>
+            <span class="nav-label-short">Amort.</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+      <!-- ========== JUROS COMPOSTOS ========== -->
+      <section class="module-section active" id="module-compound-interest">
+        <div class="module-header">
+          <h1 class="module-title">Juros <span class="title-accent">Compostos</span></h1>
+          <p class="module-description">Calcule o montante futuro do seu capital com juros compostos e aportes mensais.</p>
+        </div>
+        <div class="module-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">📊</div>
+              <h2 class="card-header-title">Dados do Cálculo</h2>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="ci-capital">
+                  Capital Inicial
+                  <span class="label-tooltip" data-tip="Valor que você tem hoje para investir">?</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="ci-capital" placeholder="10.000,00" inputmode="decimal">
+                </div>
+                <span class="form-error" id="ci-capital-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ci-rate">
+                  Taxa de Juros
+                  <span class="label-tooltip" data-tip="Taxa de juros do investimento">?</span>
+                </label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="ci-rate" placeholder="1,00" inputmode="decimal">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="form-error" id="ci-rate-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Período da Taxa</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle-option active" data-value="monthly" data-toggle="ci-rate-period">Mensal</button>
+                  <button type="button" class="toggle-option" data-value="yearly" data-toggle="ci-rate-period">Anual</button>
+                </div>
+                <input type="hidden" id="ci-rate-period" value="monthly">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ci-period">Período</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="ci-period" placeholder="12" inputmode="numeric">
+                  <span class="input-suffix" id="ci-period-suffix">meses</span>
+                </div>
+                <span class="form-error" id="ci-period-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Período em</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle-option active" data-value="months" data-toggle="ci-period-type">Meses</button>
+                  <button type="button" class="toggle-option" data-value="years" data-toggle="ci-period-type">Anos</button>
+                </div>
+                <input type="hidden" id="ci-period-type" value="months">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ci-contribution">
+                  Aporte Mensal
+                  <span class="label-tooltip" data-tip="Valor que você vai depositar todo mês (opcional)">?</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="ci-contribution" placeholder="500,00" inputmode="decimal">
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <button type="button" class="btn-calculate" id="ci-calculate">Calcular Juros Compostos</button>
+              </div>
+            </div>
+          </div>
+          <div class="results-section" id="ci-results">
+            <div class="results-summary" id="ci-summary"></div>
+            <div class="chart-container"><canvas id="ci-chart"></canvas></div>
+            <div class="table-container"><table class="data-table" id="ci-table"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== FINANCIAMENTO ========== -->
+      <section class="module-section" id="module-financing">
+        <div class="module-header">
+          <h1 class="module-title">Simulador de <span class="title-accent">Financiamento</span></h1>
+          <p class="module-description">Simule seu financiamento nos sistemas SAC ou Price e veja todas as parcelas.</p>
+        </div>
+        <div class="module-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">🏦</div>
+              <h2 class="card-header-title">Dados do Financiamento</h2>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="fin-amount">Valor do Bem</label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="fin-amount" placeholder="300.000,00" inputmode="decimal">
+                </div>
+                <span class="form-error" id="fin-amount-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fin-down">
+                  Entrada
+                  <span class="label-tooltip" data-tip="Valor da entrada (opcional)">?</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="fin-down" placeholder="60.000,00" inputmode="decimal">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fin-rate">Taxa de Juros</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="fin-rate" placeholder="1,00" inputmode="decimal">
+                  <span class="input-suffix">%</span>
+                </div>
+                <span class="form-error" id="fin-rate-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Período da Taxa</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle-option active" data-value="monthly" data-toggle="fin-rate-period">Mensal</button>
+                  <button type="button" class="toggle-option" data-value="yearly" data-toggle="fin-rate-period">Anual</button>
+                </div>
+                <input type="hidden" id="fin-rate-period" value="monthly">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fin-term">Prazo (meses)</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="fin-term" placeholder="360" inputmode="numeric">
+                  <span class="input-suffix">meses</span>
+                </div>
+                <span class="form-error" id="fin-term-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sistema</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle-option active" data-value="price" data-toggle="fin-system">Price</button>
+                  <button type="button" class="toggle-option" data-value="sac" data-toggle="fin-system">SAC</button>
+                </div>
+                <input type="hidden" id="fin-system" value="price">
+              </div>
+              <div class="form-group full-width">
+                <button type="button" class="btn-calculate" id="fin-calculate">Simular Financiamento</button>
+              </div>
+            </div>
+          </div>
+          <div class="results-section" id="fin-results">
+            <div class="results-summary" id="fin-summary"></div>
+            <div class="chart-container"><canvas id="fin-chart"></canvas></div>
+            <div class="table-container"><table class="data-table" id="fin-table"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== INVESTIMENTOS ========== -->
+      <section class="module-section" id="module-investments">
+        <div class="module-header">
+          <h1 class="module-title">Simulador de <span class="title-accent">Investimentos</span></h1>
+          <p class="module-description">Compare diferentes tipos de investimento e veja qual rende mais para você.</p>
+        </div>
+        <div class="module-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">💎</div>
+              <h2 class="card-header-title">Dados do Investimento</h2>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="inv-initial">Valor Inicial</label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="inv-initial" placeholder="5.000,00" inputmode="decimal">
+                </div>
+                <span class="form-error" id="inv-initial-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inv-contribution">Aporte Mensal</label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="inv-contribution" placeholder="500,00" inputmode="decimal">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inv-rate">
+                  Taxa de Rendimento
+                  <span class="label-tooltip" data-tip="Taxa bruta anual (CDI/Selic de referência)">?</span>
+                </label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="inv-rate" placeholder="12,50" inputmode="decimal">
+                  <span class="input-suffix">% a.a.</span>
+                </div>
+                <span class="form-error" id="inv-rate-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inv-period">Período (meses)</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="inv-period" placeholder="24" inputmode="numeric">
+                  <span class="input-suffix">meses</span>
+                </div>
+                <span class="form-error" id="inv-period-error"></span>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Tipo de Investimento</label>
+                <select class="form-select" id="inv-type">
+                  <option value="cdb">CDB (100% CDI)</option>
+                  <option value="lci">LCI / LCA (90% CDI - Isento IR)</option>
+                  <option value="poupanca">Poupança (70% Selic)</option>
+                  <option value="tesouro">Tesouro Direto (100% Selic)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <button type="button" class="btn-calculate" id="inv-calculate">Simular Investimento</button>
+              </div>
+            </div>
+          </div>
+          <div class="results-section" id="inv-results">
+            <div class="results-summary" id="inv-summary"></div>
+            <div class="chart-container"><canvas id="inv-chart"></canvas></div>
+            <div class="card" style="margin-top:var(--space-xl)">
+              <div class="card-header">
+                <div class="card-header-icon">⚖️</div>
+                <h3 class="card-header-title">Comparativo entre Investimentos</h3>
+              </div>
+              <div class="chart-container" style="margin:0; border:none; background:transparent; padding:0;"><canvas id="inv-compare-chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== AMORTIZAÇÃO ========== -->
+      <section class="module-section" id="module-amortization">
+        <div class="module-header">
+          <h1 class="module-title">Simulador de <span class="title-accent">Amortização</span></h1>
+          <p class="module-description">Simule amortizações extras e veja quanto você pode economizar em juros.</p>
+        </div>
+        <div class="module-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-icon">🎯</div>
+              <h2 class="card-header-title">Dados da Amortização</h2>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="amort-balance">Saldo Devedor</label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="amort-balance" placeholder="200.000,00" inputmode="decimal">
+                </div>
+                <span class="form-error" id="amort-balance-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="amort-rate">Taxa Mensal</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="amort-rate" placeholder="0,80" inputmode="decimal">
+                  <span class="input-suffix">% a.m.</span>
+                </div>
+                <span class="form-error" id="amort-rate-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="amort-term">Prazo Restante</label>
+                <div class="input-group">
+                  <input type="text" class="form-input has-suffix" id="amort-term" placeholder="240" inputmode="numeric">
+                  <span class="input-suffix">meses</span>
+                </div>
+                <span class="form-error" id="amort-term-error"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="amort-extra">Amortização Extra</label>
+                <div class="input-group">
+                  <span class="input-prefix">R$</span>
+                  <input type="text" class="form-input has-prefix" id="amort-extra" placeholder="50.000,00" inputmode="decimal">
+                </div>
+                <span class="form-error" id="amort-extra-error"></span>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Tipo de Amortização</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle-option active" data-value="reduce-term" data-toggle="amort-type">Reduzir Prazo</button>
+                  <button type="button" class="toggle-option" data-value="reduce-payment" data-toggle="amort-type">Reduzir Parcela</button>
+                </div>
+                <input type="hidden" id="amort-type" value="reduce-term">
+              </div>
+              <div class="form-group full-width">
+                <button type="button" class="btn-calculate" id="amort-calculate">Simular Amortização</button>
+              </div>
+            </div>
+          </div>
+          <div class="results-section" id="amort-results">
+            <div class="results-summary" id="amort-summary"></div>
+            <div class="chart-container"><canvas id="amort-chart"></canvas></div>
+            <div class="table-container"><table class="data-table" id="amort-table"></table></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p class="footer-disclaimer">⚠️ Esta calculadora é apenas uma ferramenta educacional. Os valores apresentados são aproximados e não constituem aconselhamento financeiro. Consulte um profissional para decisões de investimento.</p>
+        <p class="footer-credits">Desenvolvido com 💚 por <span>FinCalc</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/utils/charts.js"></script>
+  <script src="js/modules/compound-interest.js"></script>
+  <script src="js/modules/financing.js"></script>
+  <script src="js/modules/investments.js"></script>
+  <script src="js/modules/amortization.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

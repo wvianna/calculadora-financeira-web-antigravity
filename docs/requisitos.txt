@@ -1,0 +1,92 @@
+================================================================================
+              CALCULADORA FINANCEIRA WEB - DOCUMENTO DE REQUISITOS
+================================================================================
+
+1. VISÃO GERAL
+--------------------------------------------------------------------------------
+Aplicação web de calculadora financeira com interface moderna e responsiva.
+A aplicação deve oferecer quatro módulos de cálculo financeiro, com navegação
+intuitiva entre eles e resultados apresentados de forma clara e visual.
+
+Tecnologias: HTML5, CSS3 (Vanilla), JavaScript (Vanilla)
+Tipo: Single Page Application (SPA) sem framework
+
+2. MÓDULOS FUNCIONAIS
+--------------------------------------------------------------------------------
+
+2.1. JUROS COMPOSTOS
+   - Campos de entrada:
+     * Capital inicial (valor presente)
+     * Taxa de juros (% ao mês ou ao ano)
+     * Período (meses ou anos)
+     * Aporte mensal (opcional)
+   - Resultados:
+     * Montante final (valor futuro)
+     * Total de juros ganhos
+     * Total investido
+     * Gráfico de evolução do montante ao longo do tempo
+     * Tabela detalhada mês a mês
+
+2.2. FINANCIAMENTO
+   - Campos de entrada:
+     * Valor do bem / empréstimo
+     * Valor da entrada (opcional)
+     * Taxa de juros mensal ou anual
+     * Prazo em meses
+     * Sistema de amortização (SAC ou Price/Tabela Price)
+   - Resultados:
+     * Valor da parcela (primeira e última para SAC)
+     * Total pago
+     * Total de juros pagos
+     * CET (Custo Efetivo Total) estimado
+     * Tabela completa de parcelas
+
+2.3. INVESTIMENTOS
+   - Campos de entrada:
+     * Valor inicial do investimento
+     * Aporte mensal
+     * Taxa de rendimento (% ao mês ou ao ano)
+     * Período do investimento (meses ou anos)
+     * Tipo de investimento (Poupança, CDB, LCI/LCA, Tesouro Direto)
+   - Resultados:
+     * Valor bruto acumulado
+     * Valor líquido (após IR quando aplicável)
+     * Rendimento total
+     * Comparativo entre tipos de investimento
+     * Gráfico de evolução patrimonial
+
+2.4. AMORTIZAÇÃO
+   - Campos de entrada:
+     * Saldo devedor atual
+     * Taxa de juros mensal
+     * Prazo restante (meses)
+     * Valor da amortização extra
+     * Tipo de amortização: reduzir prazo ou reduzir parcela
+   - Resultados:
+     * Novo saldo devedor
+     * Economia total de juros
+     * Novo prazo (se reduzir prazo)
+     * Nova parcela (se reduzir parcela)
+     * Comparativo: com vs sem amortização extra
+     * Tabela comparativa completa
+
+3. REQUISITOS DE INTERFACE
+--------------------------------------------------------------------------------
+   - Design moderno, premium, com tema escuro
+   - Navegação por abas ou cards entre os módulos
+   - Totalmente responsivo (mobile, tablet, desktop)
+   - Animações suaves e micro-interações
+   - Gráficos interativos para visualização dos resultados
+   - Formatação automática de valores monetários (R$)
+   - Validação de campos em tempo real
+   - Tooltips explicativos nos campos
+
+4. REQUISITOS NÃO FUNCIONAIS
+--------------------------------------------------------------------------------
+   - Performance: cálculos instantâneos sem delay perceptível
+   - Acessibilidade: labels adequados, contraste suficiente
+   - SEO: meta tags, título descritivo, heading hierarchy
+   - Compatibilidade: Chrome, Firefox, Safari, Edge (últimas 2 versões)
+   - Sem dependências externas (exceto fontes Google e biblioteca de gráficos)
+
+================================================================================
